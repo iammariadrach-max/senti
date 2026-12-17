@@ -1,0 +1,275 @@
+/* Размеры макета v23 при ширине 1440 */
+@media (min-width: 1101px) {
+  h2 { font-size: 48.4rem; line-height: 50rem; letter-spacing: -0.055em; }
+  .label { font-size: 15.5rem; height: 20rem; margin-bottom: 14rem; }
+  .intro { font-size: 18rem; line-height: 23rem; margin-top: 32rem; }
+
+  .capsules { padding: 134rem 0 111rem; scroll-margin-top: -106rem; }
+  .capsules__grid {
+    width: 1040rem;
+    gap: 18rem;
+    margin-top: 78rem;
+    grid-template-rows: 161rem 324rem;
+  }
+  .capsules article { border-radius: 26rem; }
+  .capsules h3 { font-size: 23.3rem; }
+  .capsules article p { font-size: 15.25rem; line-height: 20.25rem; margin-top: 19rem; }
+  .shell { padding-top: 322rem; }
+  .shell img { top: 21rem; left: 18rem; width: 298rem; }
+  .duo { padding: 79rem 0 0 26rem; }
+  .duo h3 { font-size: 19.7rem; }
+  .duo img { width: 166rem; left: 153rem; top: 20rem; }
+  .capsules .duo p { font-size: 14.35rem; margin-top: 10rem; }
+  .light { padding-top: 44rem; }
+  .light img { height: 162rem; }
+  .consent { padding-top: 54rem; }
+  .consent img { top: 162rem; }
+  .consent p { position: relative; }
+
+  .story, .story.is-pinned { padding-block: 108rem 120rem; }
+  .story .scene__inner { --ring-top: 57rem; }
+  .story__labels button { font-size: 14.35rem; }
+  .story__labels button:nth-child(1) { top: 8rem; }
+  .story__labels button:nth-child(2), .story__labels button:nth-child(3) { top: 416rem; }
+  .story h3 { font-size: 26rem; }
+  .story p { font-size: 15.25rem; line-height: 20.6rem; width: 322rem; margin-top: 14rem; }
+  .story article:not(:first-child) p { width: 368rem; }
+
+  .sharing { padding: 88rem 0 92rem; }
+  .steps__grid, .share__grid, .plans__grid, .reviews__grid {
+    transform: scale(0.89655);
+    transform-origin: top center;
+  }
+  .steps__grid, .plans__grid, .feelings__track { margin-top: 84rem; }
+  .steps h3 { margin-inline: 30rem; }
+  .steps article > p { margin: 20rem 30rem 0; }
+  .share { margin-top: 188rem; }
+  .share .intro { font-size: 18.83rem; }
+  .share__grid { margin-top: 69rem; }
+  .share__note { font-size: 16.15rem; line-height: 22.4rem; margin-top: 35rem; }
+
+  .feelings, .feelings.is-pinned { padding-block: 105rem 119rem; }
+  .feelings h3 { font-size: 16.74rem; }
+  .feelings article p { font-size: 18.83rem; }
+  .states, .states.is-pinned { padding-block: 107rem 85rem; }
+  .states__list { padding-left: 80rem; }
+  .states__copy { margin-left: 85rem; }
+
+  .details { padding-top: 102rem; }
+  .plans__grid, .reviews__grid { transform: scale(0.89965); }
+  .plans ul { margin-left: 15rem; }
+  .reviews { margin-top: 173rem; }
+  .reviews__grid { margin-top: 73rem; }
+  .reviews article { padding: 25rem 27rem 31rem; }
+  .stars { right: 25rem; top: 40rem; }
+  .faq { margin-top: 171rem; }
+  .faq__list { margin-top: 56rem; padding-inline: 53rem; }
+  .faq button { font-size: 20.6rem; }
+  .faq__answer p { font-size: 16.15rem; }
+
+  footer { padding: 336rem 0 40rem; }
+  footer .buy { margin-top: 47rem; font-size: 14.4rem; }
+  .footer__links { margin-top: 218rem; font-size: 16.15rem; }
+}
+
+@media (max-width: 1100px) {
+  html { font-size: calc(1vw / 10.24); }
+  .home-sections { left: 24rem; right: 24rem; }
+  .site-menu { width: 563rem; left: 46%; }
+  h2 { font-size: 46rem; line-height: 1.06; }
+  .hero { height: 660rem; padding-top: 114rem; overflow: hidden; }
+  h1 { font-size: 60rem; line-height: 0.98; }
+  .hero__art { top: auto; bottom: 0; height: 576rem; }
+  .hero > p { margin-top: 24rem; }
+  .capsules { padding-top: 95rem; }
+  .capsules__grid, .steps__grid, .plans__grid, .reviews__grid { width: 960rem; }
+  .capsules__grid { grid-template-rows: 164rem 320rem; }
+  .shell { padding-top: 286rem; }
+  .shell img { width: 90%; left: 5%; }
+  .duo { padding: 82rem 0 0 18rem; }
+  .duo img { width: 145rem; left: auto; right: 14rem; top: 4rem; }
+  .consent { padding-top: 42rem; }
+  .consent img { top: 160rem; }
+  .consent h3 { font-size: 24rem; }
+  .capsules article p { font-size: 16rem; }
+  .steps article > div {
+    width: 376rem;
+    transform: scale(0.823);
+    transform-origin: top left;
+    margin-bottom: -81rem;
+  }
+  .steps article > p { font-size: 16rem; }
+  .steps article { height: 313rem; }
+  .steps h3 { margin-top: 20rem; }
+  .share__grid { width: 996rem; }
+  .states .scene__inner { grid-template-columns: 1fr 420rem 1fr; }
+  .states__art { width: 420rem; }
+  .states__list { padding-left: 32rem; }
+  .states__copy { margin-left: 24rem; width: 253rem; }
+  .plans__grid { gap: 12rem; }
+  .plans article { padding: 12rem; border-radius: 28rem; height: 465rem; }
+  .plans__price {
+    width: 343rem;
+    flex-shrink: 0;
+    transform: scale(0.845);
+    transform-origin: top left;
+    margin-bottom: -25rem;
+  }
+  .plans__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plans article { overflow: hidden; }
+  .plans article > p { font-size: 16rem; margin: 20rem 0 32rem 4rem; }
+  .plans ul { margin-left: 4rem; }
+  .reviews__grid, .reviews__pair { gap: 12rem; }
+  .reviews article { padding-inline: 16rem; }
+  blockquote { font-size: 19rem; }
+  .footer__links { grid-template-columns: 245rem 275rem 300rem auto; margin-left: 55rem; }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 5/3) {
+  .feelings__controls { margin-top: 32rem; }
+  .story .scene__inner { height: 560rem; --diameter: 520rem; }
+}
+
+@media (max-width: 767px) {
+  html { font-size: min(calc(1vw / 3.9), 1.35px); scroll-padding-top: 82rem; }
+  .home-sections { top: 16rem; left: 16rem; right: 16rem; }
+  .brand { font-size: 32rem; align-self: center; }
+  .brand span::before { width: 9rem; height: 9rem; }
+  .buy { width: 167rem; height: 42rem; font-size: 15rem; gap: 13rem; padding-left: 6rem; }
+  .menu-button {
+    order: 1;
+    display: grid;
+    place-content: center;
+    width: 42rem;
+    height: 42rem;
+    background: white;
+    border-radius: 50%;
+    gap: 5rem;
+    border: 1px solid #dbdbe0;
+  }
+  .menu-button span { width: 18rem; height: 1.5rem; background: var(--c-text); transition: transform 0.25s; }
+  .menu-button[aria-expanded='true'] span:first-child { transform: translateY(3.25rem) rotate(45deg); }
+  .menu-button[aria-expanded='true'] span:last-child { transform: translateY(-3.25rem) rotate(-45deg); }
+  .home-sections .buy { margin-left: auto; margin-right: 10rem; }
+  .site-menu {
+    display: none;
+    left: auto;
+    right: 0;
+    top: 50rem;
+    width: 235rem;
+    height: auto;
+    max-height: 70svh;
+    overflow: auto;
+    padding: 12rem 22rem;
+    border-radius: 24rem;
+    transform: none;
+    text-align: left;
+    box-shadow: 0 15rem 36rem #46407017;
+  }
+  .menu-button[aria-expanded='true'] + nav { display: block; }
+  .site-menu a { display: block; padding-block: 12rem; }
+  .blur { height: min(5.8vh, 48px); }
+  :is(.capsules, .steps, .plans, .reviews, .feelings .scene__inner) > :is(.label, h2, .intro) { top: 6rem; }
+  .blur i:nth-child(even) { display: none; }
+  h2 { max-width: 360rem; margin: auto; font-size: 35rem; text-wrap: balance; }
+  .label { font-size: 15rem; margin-bottom: 10rem; }
+  .intro { font-size: 17rem; margin: 23rem auto 0; max-width: 346rem; line-height: 22rem; text-wrap: balance; }
+  .hero { height: 574rem; padding-top: 116rem; background: #f8f6fc; }
+  h1 { font-size: 38rem; line-height: 1.01; }
+  .hero > p { font-size: calc(var(--menu-size) + 1.25px); width: 350rem; margin: 23rem auto; text-wrap: balance; }
+  .hero > p br, .share h2 br, .share__note br, blockquote br { display: none; }
+  .hero__art {
+    width: max(100%, 624rem);
+    height: 352rem;
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: linear-gradient(transparent, black 24%);
+    -webkit-mask-image: linear-gradient(transparent, black 24%);
+  }
+  .capsules { padding: 84rem 0 64rem; scroll-margin-top: -45rem; }
+  .capsules__grid, .steps__grid, .plans__grid, .reviews__grid {
+    width: 358rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 14rem;
+    margin-top: 35rem;
+  }
+  .capsules article { grid-area: auto; }
+  .shell { height: 481rem; padding-top: 295rem; }
+  .shell img { width: 299rem; left: 29rem; }
+  .duo { height: 166rem; padding: 86rem 0 0 22rem; }
+  .duo img { width: 164rem; top: 13rem; }
+  .light { height: 329rem; padding-top: 38rem; }
+  .consent { height: 398rem; }
+  .consent h3 { font-size: 26rem; }
+  .consent img { top: 140rem; }
+  .capsules article p { font-size: 17rem; }
+  .story, .story.is-pinned { padding-block: 55rem; }
+  .story .scene__inner { height: 434rem; --diameter: 354rem; --ring-top: 38rem; }
+  .story__labels button { font-size: 14rem; padding: 10rem; }
+  .story__labels button:nth-child(2) { top: 389rem; left: calc(50% + 45rem); }
+  .story__labels button:nth-child(3) { top: 389rem; right: calc(50% + 45rem); }
+  .story__content { width: 300rem; }
+  .story h3 { font-size: 22rem; }
+  .story p { width: 274rem; font-size: 16rem; line-height: 20rem; text-wrap: balance; }
+  .sharing { padding: 48rem 0 50rem; }
+  .steps article { height: 335rem; }
+  .steps article > div { transform: scale(0.952); margin-bottom: -53rem; }
+  .steps h3 { margin-top: 15rem; }
+  .steps article > p { font-size: 17rem; }
+  .share { margin-top: 116rem; }
+  .share .intro { font-size: 17rem; }
+  .share__grid { width: 368rem; grid-template-columns: 1fr 1fr; row-gap: 22rem; margin-top: 30rem; }
+  .sender, .receiver { font-size: 15.5rem; padding-top: 165rem; }
+  .sender img { width: 168rem; margin-left: -84rem; }
+  .receiver img { width: 145rem; margin-left: -72.5rem; }
+  .share__control { grid-area: 2 / 1 / 3 / 3; padding-top: 6rem; }
+  .share__control output { font-size: 60rem; line-height: 1; margin: 8rem auto; }
+  .share__note { font-size: 16rem; width: 342rem; line-height: 21rem; margin: 33rem auto 0; text-wrap: balance; }
+  .feelings, .feelings.is-pinned { padding: 52rem 0 64rem; }
+  .feelings__track { margin-top: 35rem; height: 284rem; width: 266rem; }
+  .feelings h3 { font-size: 16rem; }
+  .feelings article p { font-size: 17rem; }
+  .feelings__controls { margin-top: 31rem; }
+  .feelings .button { width: 35rem; height: 35rem; }
+  .states, .states.is-pinned { padding-block: 48rem; }
+  .states .scene__inner { display: flex; flex-direction: column; gap: 24rem; }
+  .states__art { width: 305rem; order: -1; }
+  .states__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16rem; width: 365rem; padding: 0; margin: 0; }
+  .states__list button { font-size: 16rem; line-height: 38rem; }
+  .states__list span { width: 20rem; font-size: 12rem; }
+  .states__copy { grid-template-rows: auto auto; text-align: center; margin: auto; width: 336rem; font-size: 18rem; line-height: 23rem; text-wrap: balance; }
+  .states__copy span { margin-bottom: 8rem; }
+  .details { padding-top: 58rem; background-size: 100% 100%; }
+  .plans article { height: 495rem; padding: 13rem; }
+  .plans__price { transform: scale(0.97); margin: 0 0 -5rem; }
+  .plans article > p { font-size: 17rem; margin-left: 9rem; }
+  .plans ul { margin-left: 9rem; }
+  .reviews, .faq { margin-top: 96rem; }
+  .reviews h2 { font-size: 29rem; max-width: 365rem; }
+  .reviews__grid { gap: 22rem; }
+  .reviews__pair { gap: 8rem; background-size: 100% 90rem; }
+  .reviews article { padding: 16rem 13rem; height: auto; min-height: 320rem; border-radius: 20rem; }
+  .reviews img { width: 40rem; height: 40rem; }
+  .stars { width: 82rem; height: 15rem; top: 29rem; right: 12rem; }
+  blockquote { font-size: 16.5rem; line-height: 21rem; margin-bottom: 25rem; }
+  blockquote::before { width: 17rem; height: 16rem; margin: 24rem 0 11rem; }
+  .reviews article p { font-size: 16rem; padding-left: 8rem; line-height: 20rem; }
+  .reviews article p span { font-size: 14rem; }
+  .faq__list { width: 358rem; padding: 12rem 20rem; margin-top: 32rem; border-radius: 24rem; }
+  .faq button { font-size: 18rem; line-height: 22rem; padding-block: 17rem; }
+  .faq__answer p { font-size: 16rem; line-height: 20rem; }
+  footer { padding: 162rem 0 16rem; }
+  .footer__art { height: calc(100% + 185rem); }
+  .footer__links { width: 340rem; margin: 118rem auto 0; grid-template-columns: 1fr 1.1fr; gap: 24rem 8rem; font-size: 15rem; }
+  .footer__links .brand { align-self: start; margin-top: 0; }
+  .footer__links nav { grid-row: span 2; }
+  .footer__links > a:last-child { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero__art img { visibility: visible; }
+  .blur { display: none; }
+}

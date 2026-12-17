@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SENTI — Новый способ делиться чувствами</title>
+    <meta name="description" content="Пара связанных капсул, с помощью которых ты можешь передать часть своей эмоции близкому человеку." />
+    <link rel="icon" href="./images/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./stylesheets/style.css" />
+    <script defer src="./javascripts/index.js"></script>
+    <script defer src="./javascripts/hero.js"></script>
+    <script defer src="./javascripts/edges.js"></script>
+    <script defer src="./javascripts/scenes.js"></script>
+    <script defer src="./javascripts/footer.js"></script>
+  </head>
+  <body>
+    <div class="blur blur--top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="blur blur--bottom" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header class="home-sections">
+      <a class="brand" href="#top" aria-label="SENTI, наверх">sent<span>i</span></a>
+      <button class="menu-button" type="button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" aria-label="Основная навигация">
+        <a href="#capsules">Капсулы</a>
+        <a href="#how">Как это работает</a>
+        <a href="#plans">Тарифы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="button buy" href="#plans">Купить капсулы <svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__art">
+          <img src="./images/hands.webp" alt="Две капсулы в ладонях, соединённые световой нитью" fetchpriority="high" />
+          <canvas width="1440" height="810" aria-hidden="true"></canvas>
+        </div>
+        <h1>Новый способ<br /> делиться чувствами</h1>
+        <p>SENTI — пара капсул, с помощью которых ты можешь<br /> передать часть своей эмоции близкому человеку.</p>
+      </section>
+
+      <section class="capsules" id="capsules">
+        <p class="label">о капсулах</p>
+        <h2>Связь, которую держишь в ладони</h2>
+        <div class="capsules__grid">
+          <article class="shell">
+            <img src="./images/shell.webp" alt="" />
+            <h3>Под оболочкой</h3>
+            <p>Капсула отзывается на шёпот<br /> и прикосновение. Внутри загорается<br /> световое ядро.</p>
+          </article>
+          <article class="duo">
+            <img src="./images/duo.webp" alt="" />
+            <h3>Только для двоих</h3>
+            <p>У каждой пары свой канал связи.</p>
+          </article>
+          <article class="light">
+            <img src="./images/light.webp" alt="" />
+            <h3>Свой язык света</h3>
+            <p>Знакомое мерцание можно узнать<br /> так же, как интонацию голоса.</p>
+          </article>
+          <article class="consent">
+            <img src="./images/consent.webp" alt="" />
+            <h3>По взаимному согласию</h3>
+            <p>Ты решаешь, чем поделиться.<br /> Близкий решает, готов ли принять.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene story" aria-label="История Ани и Максима">
+        <div class="scene__inner">
+          <svg class="story__ring" viewBox="0 0 570 570" fill="none" stroke-width="3.45" stroke-linecap="round" aria-hidden="true">
+            <defs>
+              <linearGradient id="pink"><stop stop-color="#ff74ba"/><stop offset="1" stop-color="#9254ff"/></linearGradient>
+              <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#6978ff"/><stop offset="1" stop-color="#40d5f8"/></linearGradient>
+              <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ff8447"/><stop offset="1" stop-color="#ffd33d"/></linearGradient>
+            </defs>
+            <path pathLength="1" stroke="url(#pink)" d="M83 90 A281 281 0 0 1 487 90"/>
+            <path pathLength="1" stroke="url(#blue)" d="M555 208 A281 281 0 0 1 353 558"/>
+            <path pathLength="1" stroke="url(#gold)" d="M217 558 A281 281 0 0 1 15 208"/>
+          </svg>
+          <div class="story__labels">
+            <button type="button">01 намерение</button>
+            <button type="button">02 отклик</button>
+            <button type="button">03 согласие</button>
+          </div>
+          <div class="story__content">
+            <article>
+              <h3>«Макс, я защитила диплом!»</h3>
+              <p>Аня пишет Максиму и садится на ступеньки. Впервые за весь день она может выдохнуть. Как поделиться с ним этой радостью?</p>
+            </article>
+            <article>
+              <h3>«Как же я хочу,<br /> чтобы ты был рядом»</h3>
+              <p>Аня берёт капсулу и шепчет эти слова. Внутри появляется тёплое мерцание. Она узнаёт в нём свою радость и сжимает ладонь.</p>
+            </article>
+            <article>
+              <h3>«Я тоже выдохнул»</h3>
+              <p>В другом городе загорается капсула Максима. Он принимает чувство Ани и на мгновение ощущает то же облегчение. А потом набирает её номер.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="sharing">
+        <section class="steps" id="how">
+          <p class="label">Первая передача</p>
+          <h2>От шёпота до сигнала</h2>
+          <p class="intro">Как выбрать одно чувство,<br /> когда внутри всё смешалось?</p>
+          <div class="steps__grid">
+            <article>
+              <div class="whisper">
+                <p>«У меня получилось! Я так хочу,<br /> чтобы ты сейчас был рядом…»</p>
+                <span>Записать</span>
+              </div>
+              <h3>Прошепчи</h3>
+              <p>Опиши тот самый момент. Голос<br /> останется у тебя.</p>
+            </article>
+            <article>
+              <div class="check">
+                <span>Ещё раз</span><span>Это оно</span><span>Отменить</span>
+              </div>
+              <h3>Проверь отклик</h3>
+              <p>Узнаёшь это чувство? Если нет,<br /> раскрой ладонь и начни заново.</p>
+            </article>
+            <article>
+              <div class="hold">
+                <p>3 сек</p>
+                <span>Удерживать</span>
+              </div>
+              <h3>Подтверди</h3>
+              <p>Выбери долю и сожми капсулу<br /> на три секунды.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="share">
+          <h2>Чтобы разделить чувство,<br /> нужно отдать его часть</h2>
+          <p class="intro">Пока Максим не принял импульс,<br /> радость Ани остаётся с ней.</p>
+          <div class="share__grid">
+            <div class="sender">
+              <img src="./images/sender.webp" alt="" />
+              <p>У Ани останется <span>70%</span></p>
+            </div>
+            <div class="share__control">
+              <label for="amount">если Максим примет</label>
+              <output for="amount">30%</output>
+              <input id="amount" type="range" min="10" max="50" step="1" value="30" aria-label="Доля чувства для Максима" />
+              <div class="share__scale"><span>10%</span><span>50%</span></div>
+            </div>
+            <div class="receiver">
+              <img src="./images/receiver.webp" alt="" />
+              <p>Максим получит <span>30%</span></p>
+            </div>
+          </div>
+          <p class="share__note">Максим будет чувствовать радость до 60 секунд.<br /> Ане понадобится до 24 часов, чтобы восстановиться.</p>
+        </section>
+      </div>
+
+      <section class="scene feelings">
+        <div class="scene__inner">
+          <h2>У каждой пары свой язык</h2>
+          <p class="intro">Со временем вы начнёте узнавать<br /> чувства друг друга по оттенку света.</p>
+          <div class="feelings__track">
+            <article class="longing" data-image="./images/longing.webp" data-height="1"><h3>тоска</h3><p>«Скучаю по тебе»</p></article>
+            <article class="tenderness" data-image="./images/tenderness.webp" data-height="1"><h3>нежность</h3><p>«Можно я побуду рядом?»</p></article>
+            <article class="support" data-image="./images/support.webp" data-height="1"><h3>поддержка</h3><p>«Я с тобой»</p></article>
+            <article class="worry" data-image="./images/worry.png" data-height="0.85"><h3>волнение</h3><p>«У меня всё получится?»</p></article>
+            <article class="joy" data-image="./images/joy.png" data-height="0.77"><h3>радость</h3><p>«У меня получилось!»</p></article>
+            <article class="calm" data-image="./images/calm.png" data-height="0.85"><h3>спокойствие</h3><p>«С тобой я выдыхаю»</p></article>
+          </div>
+          <div class="feelings__controls">
+            <button class="button" type="button" aria-label="Предыдущая карточка"><svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></button>
+            <button class="button" type="button" aria-label="Следующая карточка"><svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene states" aria-label="Пять состояний капсулы">
+        <div class="scene__inner">
+          <div class="states__list">
+            <button type="button"><span>01</span>Покой</button>
+            <button type="button"><span>02</span>Отклик</button>
+            <button type="button"><span>03</span>Ожидание</button>
+            <button type="button"><span>04</span>Передача</button>
+            <button type="button"><span>05</span>Завершение</button>
+          </div>
+          <div class="states__art" aria-hidden="true">
+            <svg viewBox="0 0 518 518" fill="none">
+              <defs>
+                <linearGradient id="active" gradientUnits="userSpaceOnUse" x1="430" y1="69" x2="509" y2="312">
+                  <stop stop-color="#b5a3e6" />
+                  <stop offset="1" stop-color="#8f9ec4" />
+                </linearGradient>
+              </defs>
+              <circle cx="259" cy="259" r="256" pathLength="360" stroke="#dedafa" stroke-width="1.8" stroke-dasharray="60 12" transform="rotate(-192 259 259)" />
+              <g class="states__marker">
+                <path d="M430 69 A256 256 0 0 1 509.4 312.2" stroke="url(#active)" stroke-width="4.3" stroke-linecap="round"/>
+                <circle cx="509.4" cy="312.2" r="7" stroke="white" stroke-width="3.5" fill="#668bff" />
+              </g>
+            </svg>
+            <div class="states__light"><img src="./images/capsule.webp" alt="" /></div>
+          </div>
+          <div class="states__copy">
+            <span>01 / 05</span>
+            <p>В покое обе капсулы излучают едва заметный жемчужный свет.</p>
+            <p>Аня шепчет, как прошла защита диплома, и её капсула загорается тёплым светом.</p>
+            <p>Пока Максим решает, готов ли он разделить радость Ани, его капсула мягко пульсирует.</p>
+            <p>Максим принимает радость Ани, и обе капсулы на мгновение загораются одним цветом.</p>
+            <p>Свет обеих капсул постепенно гаснет, и Максим звонит Ане.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="details">
+        <section class="plans" id="plans">
+          <h2>Тарифы</h2>
+          <p class="intro">В каждый тариф входят две связанные<br /> капсулы на весь срок подписки.</p>
+          <div class="plans__grid">
+            <article>
+              <div class="plans__price">
+                <h3>На месяц</h3>
+                <p><span>1&nbsp;500</span> руб. / месяц</p>
+              </div>
+              <p>Чтобы попробовать вдвоём</p>
+              <ul>
+                <li>1&nbsp;500&nbsp;руб. за месяц</li>
+                <li>Две капсулы</li>
+                <li>Личный канал связи</li>
+                <li>Без долгой подписки</li>
+              </ul>
+              <button type="button" class="button" data-months="1">Выбрать тариф <svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></button>
+            </article>
+            <article>
+              <div class="plans__price">
+                <h3>На три месяца</h3>
+                <p><span>1&nbsp;200</span> руб. / месяц</p>
+              </div>
+              <p>На время разлуки</p>
+              <ul>
+                <li>3&nbsp;600&nbsp;руб. за три месяца</li>
+                <li>Две капсулы</li>
+                <li>Личный канал связи</li>
+                <li>Экономия 20%</li>
+              </ul>
+              <button type="button" class="button" data-months="3">Выбрать тариф <svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></button>
+            </article>
+            <article>
+              <div class="plans__price">
+                <h3>На год</h3>
+                <p><span>1&nbsp;000</span> руб. / месяц</p>
+              </div>
+              <p>Для тех, кто живёт в разных городах</p>
+              <ul>
+                <li>12&nbsp;000&nbsp;руб. за год</li>
+                <li>Две капсулы</li>
+                <li>Личный канал связи</li>
+                <li>Экономия 6&nbsp;000&nbsp;руб.</li>
+              </ul>
+              <button type="button" class="button" data-months="12">Выбрать тариф <svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="reviews" id="reviews">
+          <p class="label">Отзывы</p>
+          <h2>Как один и тот же момент<br /> переживают двое</h2>
+          <div class="reviews__grid">
+            <div class="reviews__pair">
+              <article>
+                <img src="./images/anya.webp" alt="" loading="lazy" />
+                <span class="stars" role="img" aria-label="5 из 5"></span>
+                <blockquote>После защиты<br /> я села на ступеньки.<br /> Хотелось, чтобы<br /> Макс хоть секунду<br /> посидел рядом.</blockquote>
+                <p>Аня, 22<span>Отправитель</span></p>
+              </article>
+              <article>
+                <img src="./images/maxim.webp" alt="" loading="lazy" />
+                <span class="stars" role="img" aria-label="5 из 5"></span>
+                <blockquote>Я сам выдохнул.<br /> Позвонил ей, и мы<br /> минуту просто<br /> смеялись в трубку.</blockquote>
+                <p>Максим, 24<span>Получатель</span></p>
+              </article>
+            </div>
+            <div class="reviews__pair">
+              <article>
+                <img src="./images/sasha.webp" alt="" loading="lazy" />
+                <span class="stars" role="img" aria-label="5 из 5"></span>
+                <blockquote>Свет погас,<br /> и я обиделась.<br /> Я же хотела<br /> поделиться<br /> хорошим.</blockquote>
+                <p>Саша, 25<span>Отправитель</span></p>
+              </article>
+              <article>
+                <img src="./images/zhenya.webp" alt="" loading="lazy" />
+                <span class="stars" role="img" aria-label="5 из 5"></span>
+                <blockquote>Я еле доехал<br /> домой. В тот вечер<br /> я решил, что она<br /> и так всё поймёт.</blockquote>
+                <p>Женя, 26<span>Получатель</span></p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="faq" id="faq">
+          <h2>FAQ</h2>
+          <div class="faq__list">
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="answer-1">Что входит в комплект?</button></h3>
+              <div id="answer-1" class="faq__answer" aria-hidden="true">
+                <p>Две капсулы, которые работают только друг с другом.</p>
+              </div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="answer-2">Нужно ли называть чувство?</button></h3>
+              <div id="answer-2" class="faq__answer" aria-hidden="true">
+                <p>Нет. Сосредоточься на моменте и расскажи о нём своими словами.</p>
+              </div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="answer-3">У каждого цвета есть значение?</button></h3>
+              <div id="answer-3" class="faq__answer" aria-hidden="true">
+                <p>У каждой пары складывается свой язык оттенков и ритмов.</p>
+              </div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="answer-4">Что делать, если я передумал?</button></h3>
+              <div id="answer-4" class="faq__answer" aria-hidden="true">
+                <p>Пока импульс не принят, проведи пальцем по капсуле сверху вниз.</p>
+              </div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="answer-5">Можно ли узнать причину отказа?</button></h3>
+              <div id="answer-5" class="faq__answer" aria-hidden="true">
+                <p>Только в разговоре. Капсула показывает решение, но не объясняет его причину.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer__art" aria-hidden="true">
+        <img src="./images/footer-bg.webp" alt="" />
+        <canvas width="720" height="592"></canvas>
+      </div>
+      <h2>Чувства, понятные<br /> только вам двоим</h2>
+      <a class="button buy" href="#plans">Купить капсулы <svg class="arrow" viewBox="0 0 20 18" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7" /></svg></a>
+      <div class="footer__links">
+        <a class="brand" href="#top" aria-label="SENTI, наверх">sent<span>i</span></a>
+        <nav aria-label="Навигация в подвале">
+          <a href="#capsules">Капсулы</a>
+          <a href="#how">Как это работает</a>
+          <a href="#plans">Тарифы</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <div><p>Драч Мария</p><p>Куратор Олег Пащенко</p></div>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

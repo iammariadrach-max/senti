@@ -1,0 +1,222 @@
+/* Дополнительная высота нужна только на время прокрутки сцены */
+.scene {
+  overflow: clip;
+  padding-block: 84rem;
+  background-size: 100% 100%;
+}
+
+.scene.is-pinned { padding-bottom: 84rem; }
+.scene.is-pinned .scene__inner { position: sticky; top: var(--top); }
+.scene__inner { position: relative; }
+.scene.is-pinned { height: calc(var(--normal-height) + var(--distance)); }
+
+.story { background-image: url('../images/story-bg.webp'); }
+.story .scene__inner { height: 602rem; --diameter: 570rem; --ring-top: 37rem; }
+.story__ring {
+  position: absolute;
+  top: var(--ring-top);
+  left: 50%;
+  width: var(--diameter);
+  margin-left: calc(var(--diameter) / -2);
+  overflow: visible;
+}
+
+.story__ring path { stroke-dasharray: 1; }
+.story__labels button {
+  position: absolute;
+  padding: 8rem;
+  font-size: 16rem;
+  letter-spacing: 0.02em;
+}
+
+.story__labels button:nth-child(1) { top: -13rem; left: 50%; transform: translateX(-50%); }
+.story__labels button:nth-child(2) { top: 397rem; left: calc(50% + 292rem); }
+.story__labels button:nth-child(3) { top: 397rem; right: calc(50% + 292rem); }
+.story__labels button:is(:hover, :focus-visible) { color: var(--c-violet); }
+.story__content {
+  position: absolute;
+  top: calc(var(--ring-top) + var(--diameter) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  width: 460rem;
+}
+
+.story article { grid-area: 1 / 1; align-self: center; }
+.story article:not(:first-child), .states__copy p:not(:first-of-type) { opacity: 0; pointer-events: none; }
+.story h3 { font-size: 29rem; text-wrap: balance; }
+.story p {
+  width: 410rem;
+  text-wrap: balance;
+  margin: 15rem auto 0;
+  color: var(--c-grey);
+  font-size: 17rem;
+  line-height: 23rem;
+  letter-spacing: -0.004em;
+}
+
+/* Карусель */
+.feelings {
+  padding-block: 78rem 138rem;
+  background-image: url('../images/feelings-bg.webp');
+  overflow: clip;
+}
+
+.feelings.is-pinned { padding-bottom: 138rem; }
+.feelings__track {
+  position: relative;
+  width: clamp(330rem, calc(100svh - 414rem), 392rem);
+  height: clamp(290rem, calc(100svh - 440rem), 410rem);
+  margin: 55rem auto 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.feelings article {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  border-radius: 5.5%;
+  overflow: hidden;
+}
+
+.feelings article.is-curved {
+  background: transparent;
+  border-radius: 0;
+}
+
+.feelings article canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+
+.feelings .is-curved :is(h3, p) { opacity: 0; }
+
+.feelings__track::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -50% calc(50% - 50vw);
+  -webkit-mask-image: linear-gradient(90deg, black, #0006 6%, transparent 16%, transparent 84%, #0006 94%, black);
+  mask-image: linear-gradient(90deg, black, #0006 6%, transparent 16%, transparent 84%, #0006 94%, black);
+  -webkit-backdrop-filter: blur(var(--side-blur));
+  backdrop-filter: blur(var(--side-blur));
+}
+
+.feelings h3, .feelings article p {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  text-align: center;
+  font-family: inherit;
+  font-size: 18.67rem;
+  letter-spacing: 0.015em;
+  color: var(--c-note);
+  top: 7.5%;
+}
+
+.feelings article p {
+  top: auto;
+  bottom: 7.5%;
+  font-size: 21rem;
+  color: var(--c-text);
+}
+
+.feelings__controls { position: relative; display: flex; justify-content: center; gap: 10rem; margin-top: 42rem; }
+.feelings .button { width: 36rem; height: 36rem; }
+.feelings .button:first-child .arrow { rotate: 180deg; }
+.feelings .arrow { width: 15rem; height: 13.5rem; stroke-width: 2; }
+
+/* Состояния капсулы */
+.states {
+  padding-block: 55rem 67rem;
+  background-image: url('../images/states-bg.webp');
+}
+
+.states.is-pinned { padding-bottom: 67rem; }
+.states .scene__inner {
+  display: grid;
+  grid-template-columns: 1fr 518rem 1fr;
+  align-items: center;
+  text-align: left;
+  color: #302c42;
+}
+
+.states__list { padding-left: 45rem; }
+.states__list button {
+  display: block;
+  line-height: 32rem;
+  font-size: 21.33rem;
+  letter-spacing: -0.015em;
+  color: #9996a7;
+}
+
+.states__list button:hover, .states__list button[aria-current='true'] span { color: #7752da; }
+.states__list button[aria-current='true'] { color: #302c42; font-weight: 500; }
+.states__list span { display: inline-block; width: 48rem; font-size: 14rem; font-weight: 400; text-align: left; }
+.states__copy {
+  display: grid;
+  align-self: center;
+  grid-template-rows: auto var(--copy-height, auto);
+  margin-left: 97rem;
+  width: 326rem;
+  font-size: 19.2rem;
+  line-height: 25.3rem;
+}
+
+.states__copy span { margin-bottom: 13rem; font-size: 15.7rem; font-weight: 500; color: #7752da; }
+.states__copy p { grid-area: 2 / 1; align-self: start; }
+.states__art { position: relative; width: 518rem; }
+.states__art svg { width: 100%; overflow: visible; position: relative; }
+.states__marker { transform-origin: center; }
+.states__marker circle { filter: drop-shadow(0 0 6rem var(--marker-color, #8f9ec4)); }
+.states__light {
+  position: absolute;
+  width: 55.6%;
+  left: 22.2%;
+  top: 21%;
+}
+
+.states__light img { width: 100%; filter: saturate(var(--color, 1)) brightness(var(--brightness, 1)) sepia(var(--warm, 0)) hue-rotate(var(--hue, 0deg)); }
+.states__art::before, .states__art::after, .states__light::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.states__art::before {
+  inset: -9%;
+  border-radius: 50%;
+  mask-image: radial-gradient(black 35%, transparent 70%);
+  -webkit-mask-image: radial-gradient(black 35%, transparent 70%);
+  background: radial-gradient(ellipse at 42% 45%, #e1dcff9c, transparent 62%),
+              radial-gradient(ellipse at 65% 57%, #c1e2ff99, transparent 46%);
+}
+
+.states__art::after {
+  width: 44%;
+  height: 5.7%;
+  left: 28%;
+  bottom: 18%;
+  background: radial-gradient(ellipse, #b0b3cc66, transparent 67%);
+}
+
+.states__light::after {
+  inset: 0;
+  background: radial-gradient(ellipse, var(--glow, transparent), transparent 58%);
+  mix-blend-mode: soft-light;
+}
+
+.states.is-visible .states__light::after {
+  animation: breathe var(--speed, 4s) ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { opacity: 0.1; transform: scale(0.65); }
+  to { opacity: var(--pulse, 0.4); transform: scale(1.05); }
+}
