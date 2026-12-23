@@ -15,15 +15,11 @@
   .capsules h3 { font-size: 23.3rem; }
   .capsules article p { font-size: 15.25rem; line-height: 20.25rem; margin-top: 19rem; }
   .shell { padding-top: 322rem; }
-  .shell img { top: 21rem; left: 18rem; width: 298rem; }
   .duo { padding: 79rem 0 0 26rem; }
   .duo h3 { font-size: 19.7rem; }
-  .duo img { width: 166rem; left: 153rem; top: 20rem; }
   .capsules .duo p { font-size: 14.35rem; margin-top: 10rem; }
   .light { padding-top: 44rem; }
-  .light img { height: 162rem; }
   .consent { padding-top: 54rem; }
-  .consent img { top: 162rem; }
   .consent p { position: relative; }
 
   .story, .story.is-pinned { padding-block: 108rem 120rem; }
@@ -85,11 +81,9 @@
   .capsules__grid, .steps__grid, .plans__grid, .reviews__grid { width: 960rem; }
   .capsules__grid { grid-template-rows: 164rem 320rem; }
   .shell { padding-top: 286rem; }
-  .shell img { width: 90%; left: 5%; }
+  .shell__art { top: 19rem; }
   .duo { padding: 82rem 0 0 18rem; }
-  .duo img { width: 145rem; left: auto; right: 14rem; top: 4rem; }
   .consent { padding-top: 42rem; }
-  .consent img { top: 160rem; }
   .consent h3 { font-size: 24rem; }
   .capsules article p { font-size: 16rem; }
   .steps article > div {
@@ -196,13 +190,13 @@
   }
   .capsules article { grid-area: auto; }
   .shell { height: 481rem; padding-top: 295rem; }
-  .shell img { width: 299rem; left: 29rem; }
+  .shell__art { width: 72%; left: 14%; }
   .duo { height: 166rem; padding: 86rem 0 0 22rem; }
-  .duo img { width: 164rem; top: 13rem; }
   .light { height: 329rem; padding-top: 38rem; }
   .consent { height: 398rem; }
+  .consent .pearl { top: 61%; width: 62%; }
+  .consent::after { top: 89%; }
   .consent h3 { font-size: 26rem; }
-  .consent img { top: 140rem; }
   .capsules article p { font-size: 17rem; }
   .story, .story.is-pinned { padding-block: 55rem; }
   .story .scene__inner { height: 434rem; --diameter: 354rem; --ring-top: 38rem; }
@@ -221,8 +215,8 @@
   .share .intro { font-size: 17rem; }
   .share__grid { width: 368rem; grid-template-columns: 1fr 1fr; row-gap: 22rem; margin-top: 30rem; }
   .sender, .receiver { font-size: 15.5rem; padding-top: 165rem; }
-  .sender img { width: 168rem; margin-left: -84rem; }
-  .receiver img { width: 145rem; margin-left: -72.5rem; }
+  .share .pearl { width: 164rem; top: 67rem; }
+  .sender::after, .receiver::after { top: 143rem; width: 110rem; height: 17rem; }
   .share__control { grid-area: 2 / 1 / 3 / 3; padding-top: 6rem; }
   .share__control output { font-size: 60rem; line-height: 1; margin: 8rem auto; }
   .share__note { font-size: 16rem; width: 342rem; line-height: 21rem; margin: 33rem auto 0; text-wrap: balance; }
@@ -240,7 +234,7 @@
   .states__list span { width: 20rem; font-size: 12rem; }
   .states__copy { grid-template-rows: auto auto; text-align: center; margin: auto; width: 336rem; font-size: 18rem; line-height: 23rem; text-wrap: balance; }
   .states__copy span { margin-bottom: 8rem; }
-  .details { padding-top: 58rem; background-size: 100% 100%; }
+  .details { padding-top: 58rem; background-size: 100% 280rem, 100% 100%; }
   .plans article { height: 495rem; padding: 13rem; }
   .plans__price { transform: scale(0.97); margin: 0 0 -5rem; }
   .plans article > p { font-size: 17rem; margin-left: 9rem; }
@@ -270,6 +264,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero__art img { visibility: visible; }
   .blur { display: none; }
 }

@@ -130,8 +130,27 @@ function prepareCard(index, width, height) {
   print.roundRect(0, 0, w, h, w * 0.055)
   print.fill()
   spot.print = print.canvas
+  // Один градиент на всю строку. На изгибе цвет и форма букв
+  // проецируются вместе, а центральная карточка остаётся чёткой.
+  const colored = surface(w, h)
+  colored.drawImage(base.canvas, 0, 0)
+  lettering(colored, 0, captionInk(colored, w))
+  colored.globalCompositeOperation = 'destination-in'
+  colored.drawImage(spot.print, 0, 0)
+  spot.colored = colored.canvas
   spot.trails = {}
   spot.lettering = lettering
+}
+
+function captionInk(ctx, width) {
+  const ink = ctx.createLinearGradient(width * 0.28, 0, width * 0.72, 0)
+  ink.addColorStop(0, '#a384ec')
+  ink.addColorStop(0.23, '#fb819f')
+  ink.addColorStop(0.39, '#ffcc6d')
+  ink.addColorStop(0.56, '#a482ed')
+  ink.addColorStop(0.76, '#668bff')
+  ink.addColorStop(1, '#ffaad9')
+  return ink
 }
 
 // Короткие смещённые экспозиции дают цветной шлейф вдоль движения.
@@ -148,7 +167,7 @@ function makeTrail(spot, side) {
     spot.lettering(layer, side * (i * 4.1 - 7), shades[Math.floor((i - 1) / 3)])
   }
   layer.globalAlpha = 0.4
-  layer.drawImage(spot.print, 0, 0)
+  layer.drawImage(spot.colored, 0, 0)
   // Мягкая цветная кромка продолжается и по контуру самого пятна.
   const tint = layer.createLinearGradient(side > 0 ? 0 : w, 0, side > 0 ? w : 0, 0)
   shades.forEach((color, i) => tint.addColorStop(i / 3, color))
@@ -157,12 +176,14 @@ function makeTrail(spot, side) {
   layer.globalCompositeOperation = 'color'
   layer.fillRect(0, 0, w, h)
   // На сгибе остаются тонкие цветные края букв с двух сторон.
-  layer.globalCompositeOperation = 'multiply'
+  layer.globalCompositeOperation = 'source-over'
+  const ink = captionInk(layer, w)
   layer.globalAlpha = 0.86
-  spot.lettering(layer, -2 * side, '#ffda91')
-  spot.lettering(layer, 3 * side, '#d7c6ff')
-  layer.globalAlpha = 0.42
-  spot.lettering(layer, 7 * side, '#ffcae5')
+  spot.lettering(layer, -2 * side, ink)
+  spot.lettering(layer, 3 * side, ink)
+  layer.globalAlpha = 0.48
+  spot.lettering(layer, 7 * side, '#ffaad9')
+  spot.lettering(layer, -7 * side, '#ffc981')
   const soft = surface(w / 8, h / 6)
   soft.imageSmoothingQuality = 'high'
   soft.drawImage(layer.canvas, 0, 0, soft.canvas.width, soft.canvas.height)
@@ -242,8 +263,15 @@ function bendCard(card, index, distance, width, height, movement) {
     const y = (ch - size) / 2
     const blur = smooth((t - 0.13) / 0.58) * amount * (0.93 + 0.07 * movement)
 
-    ctx.drawImage(spot.print, src * spot.print.width, 0, span * spot.print.width, spot.print.height,
-      x, y, step, size)
+    const colorMix = smooth((position - edgeStart + 0.15) / 0.19) * amount
+    const sx = src * spot.print.width
+    const sw = span * spot.print.width
+    if (colorMix < 1) ctx.drawImage(spot.print, sx, 0, sw, spot.print.height, x, y, step, size)
+    if (colorMix > 0) {
+      ctx.globalAlpha = colorMix
+      ctx.drawImage(spot.colored, sx, 0, sw, spot.colored.height, x, y, step, size)
+      ctx.globalAlpha = 1
+    }
     if (blur > 0.005) {
       ctx.globalAlpha = blur
       ctx.drawImage(trail, src * trail.width, 0, span * trail.width, trail.height, x, y, step, size)
@@ -287,12 +315,13 @@ function mixColor(from, to, amount) {
   return 'rgb(' + values.join(', ') + ')'
 }
 
+// В активных фазах усиливаем цвет оболочки и ореола.
 const lights = [
-  { color: 0.32, brightness: 1.08, glow: '#e5daff', pulse: 0.13, speed: 5 },
-  { color: 0.94, brightness: 1.02, glow: '#ff9258', pulse: 0.82, speed: 1.5 },
-  { color: 1, brightness: 1, glow: '#88baff', pulse: 0.45, speed: 2.4 },
-  { color: 1.24, brightness: 1.06, glow: '#ffae55', pulse: 1, speed: 0.72 },
-  { color: 0.28, brightness: 1.02, glow: '#eee1ff', pulse: 0.09, speed: 4.5 }
+  { phase: 'rest', transmission: 0.68, core: 0.87, angle: -4, glow: '#cdf9f9', bloom: '#ebe0ae', pulse: 0.48, speed: 5, strength: 0 },
+  { phase: 'response', transmission: 0.78, core: 1.12, angle: 6, glow: '#f7f2c2', bloom: palettes[1][1], pulse: 1, speed: 1.5, strength: 0.91 },
+  { phase: 'waiting', transmission: 0.78, core: 1.14, angle: 0, glow: '#c2f7f9', bloom: palettes[2][2], pulse: 0.94, speed: 2.4, strength: 0.84 },
+  { phase: 'sending', transmission: 0.84, core: 1.2, angle: 9, glow: '#faf7b9', bloom: palettes[3][1], pulse: 1, speed: 0.72, strength: 1 },
+  { phase: 'end', transmission: 0.26, core: 0.76, angle: -3, glow: '#fae9fa', bloom: '#dacde2', pulse: 0.19, speed: 4.5, strength: 0 }
 ]
 
 function drawStates(progress) {
@@ -316,17 +345,17 @@ function drawStates(progress) {
   const gap = descriptions[next].offsetHeight - h
   states.style.setProperty('--copy-height', h + gap * change + 'px')
 
-  const warmth = Math.abs(Math.sin(position * Math.PI / 2))
-  states.style.setProperty('--warm', warmth * 0.65)
-  states.style.setProperty('--hue', -warmth * 27 + 'deg')
-  const current = lights[index]
-  states.style.setProperty('--glow', current.glow)
-  states.style.setProperty('--speed', current.speed + 's')
-  for (const key of ['color', 'brightness', 'pulse']) {
-    const from = lights[first][key]
-    states.style.setProperty('--' + key, from + (lights[next][key] - from) * change)
+  const from = lights[first]
+  const to = lights[next]
+  states.dataset.phase = lights[index].phase
+  for (const key of ['glow', 'bloom']) {
+    states.style.setProperty('--' + key, mixColor(from[key], to[key], change))
   }
-  states.querySelector('.states__light').style.transform = 'rotate(' + Math.sin(position * Math.PI) * 5 + 'deg)'
+  for (const key of ['core', 'pulse', 'speed', 'angle', 'transmission', 'strength']) {
+    const value = from[key] + (to[key] - from[key]) * change
+    const unit = key === 'angle' ? 'deg' : key === 'speed' ? 's' : ''
+    states.style.setProperty('--' + key, value + unit)
+  }
 }
 
 const scenes = [

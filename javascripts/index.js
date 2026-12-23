@@ -41,20 +41,26 @@ const receiver = document.querySelector('.receiver')
 
 function changeAmount() {
   const value = Number(range.value)
-  const difference = (value - 30) / 20
   const fill = (value - 10) / 40
 
   const offset = (0.5 - fill) * 22
   range.style.setProperty('--fill', 'calc(' + fill * 100 + '% + ' + offset + 'rem)')
   range.setAttribute('aria-valuetext', value + '%')
   document.querySelector('.share output').value = value + '%'
-  sender.querySelector('span').textContent = 100 - value + '%'
-  receiver.querySelector('span').textContent = value + '%'
+  sender.querySelector('p span').textContent = 100 - value + '%'
+  receiver.querySelector('p span').textContent = value + '%'
 
-  sender.style.setProperty('--size', 1 - difference * 0.21)
-  receiver.style.setProperty('--size', 1 + difference * 0.29)
-  sender.style.setProperty('--light', 1 - difference * 0.1)
-  receiver.style.setProperty('--light', 1 + difference * 0.13)
+  // От 10 до 50% одна капсула набирает свет, вторая его отдаёт.
+  setCore(sender, 1 - fill)
+  setCore(receiver, fill)
+}
+
+function setCore(element, amount) {
+  element.style.setProperty('--core', 0.62 + 0.66 * amount)
+  element.style.setProperty('--power', 0.21 + 0.79 * amount)
+  element.style.setProperty('--light', 0.94 + 0.15 * amount)
+  element.style.setProperty('--halo', (20 + 55 * amount) + '%')
+  element.style.setProperty('--spread', (7 + 24 * amount) + 'rem')
 }
 
 range.addEventListener('input', changeAmount)

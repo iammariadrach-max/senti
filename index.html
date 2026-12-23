@@ -6,12 +6,13 @@
     <title>SENTI — Новый способ делиться чувствами</title>
     <meta name="description" content="Пара связанных капсул, с помощью которых ты можешь передать часть своей эмоции близкому человеку." />
     <link rel="icon" href="./images/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./stylesheets/style.css" />
-    <script defer src="./javascripts/index.js"></script>
-    <script defer src="./javascripts/hero.js"></script>
-    <script defer src="./javascripts/edges.js"></script>
-    <script defer src="./javascripts/scenes.js"></script>
-    <script defer src="./javascripts/footer.js"></script>
+    <link rel="preload" href="./images/pearl.webp" as="image" />
+    <link rel="stylesheet" href="./stylesheets/style.css?v=31.3" />
+    <script defer src="./javascripts/index.js?v=31.3"></script>
+    <script defer src="./javascripts/hero.js?v=31.3"></script>
+    <script defer src="./javascripts/edges.js?v=31.3"></script>
+    <script defer src="./javascripts/scenes.js?v=31.3"></script>
+    <script defer src="./javascripts/footer.js?v=31.3"></script>
   </head>
   <body>
     <div class="blur blur--top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -36,6 +37,8 @@
         <div class="hero__art">
           <img src="./images/hands.webp" alt="Две капсулы в ладонях, соединённые световой нитью" fetchpriority="high" />
           <canvas width="1440" height="810" aria-hidden="true"></canvas>
+          <span class="pearl pearl--left" aria-hidden="true"></span>
+          <span class="pearl pearl--right" aria-hidden="true"></span>
         </div>
         <h1>Новый способ<br /> делиться чувствами</h1>
         <p>SENTI — пара капсул, с помощью которых ты можешь<br /> передать часть своей эмоции близкому человеку.</p>
@@ -46,22 +49,24 @@
         <h2>Связь, которую держишь в ладони</h2>
         <div class="capsules__grid">
           <article class="shell">
-            <img src="./images/shell.webp" alt="" />
+            <div class="shell__art">
+              <img src="./images/pearl-open.webp" alt="Две половинки упругой оболочки и световое ядро между ними" />
+            </div>
             <h3>Под оболочкой</h3>
-            <p>Капсула отзывается на шёпот<br /> и прикосновение. Внутри загорается<br /> световое ядро.</p>
+            <p>Внутри капсулы мерцает ядро.<br /> Оно отзывается на шёпот<br /> и прикосновение.</p>
           </article>
           <article class="duo">
-            <img src="./images/duo.webp" alt="" />
+            <div class="pair" aria-hidden="true"><span class="pearl pearl--cool" aria-hidden="true"></span><span class="pearl" aria-hidden="true"></span></div>
             <h3>Только для двоих</h3>
             <p>У каждой пары свой канал связи.</p>
           </article>
           <article class="light">
-            <img src="./images/light.webp" alt="" />
+            <span class="pearl pearl--cool" aria-hidden="true"></span>
             <h3>Свой язык света</h3>
             <p>Знакомое мерцание можно узнать<br /> так же, как интонацию голоса.</p>
           </article>
           <article class="consent">
-            <img src="./images/consent.webp" alt="" />
+            <span class="pearl" aria-hidden="true"></span>
             <h3>По взаимному согласию</h3>
             <p>Ты решаешь, чем поделиться.<br /> Близкий решает, готов ли принять.</p>
           </article>
@@ -118,6 +123,7 @@
             </article>
             <article>
               <div class="check">
+                <span class="pearl" aria-hidden="true"></span>
                 <span>Ещё раз</span><span>Это оно</span><span>Отменить</span>
               </div>
               <h3>Проверь отклик</h3>
@@ -139,7 +145,7 @@
           <p class="intro">Пока Максим не принял импульс,<br /> радость Ани остаётся с ней.</p>
           <div class="share__grid">
             <div class="sender">
-              <img src="./images/sender.webp" alt="" />
+              <span class="pearl" aria-hidden="true"></span>
               <p>У Ани останется <span>70%</span></p>
             </div>
             <div class="share__control">
@@ -149,7 +155,7 @@
               <div class="share__scale"><span>10%</span><span>50%</span></div>
             </div>
             <div class="receiver">
-              <img src="./images/receiver.webp" alt="" />
+              <span class="pearl" aria-hidden="true"></span>
               <p>Максим получит <span>30%</span></p>
             </div>
           </div>
@@ -157,7 +163,7 @@
         </section>
       </div>
 
-      <section class="scene feelings">
+      <section class="scene feelings" id="feelings">
         <div class="scene__inner">
           <h2>У каждой пары свой язык</h2>
           <p class="intro">Со временем вы начнёте узнавать<br /> чувства друг друга по оттенку света.</p>
@@ -176,7 +182,7 @@
         </div>
       </section>
 
-      <section class="scene states" aria-label="Пять состояний капсулы">
+      <section class="scene states" id="states" aria-label="Пять состояний капсулы">
         <div class="scene__inner">
           <div class="states__list">
             <button type="button"><span>01</span>Покой</button>
@@ -199,7 +205,7 @@
                 <circle cx="509.4" cy="312.2" r="7" stroke="white" stroke-width="3.5" fill="#668bff" />
               </g>
             </svg>
-            <div class="states__light"><img src="./images/capsule.webp" alt="" /></div>
+            <span class="pearl states__light" aria-hidden="true"></span>
           </div>
           <div class="states__copy">
             <span>01 / 05</span>
@@ -303,7 +309,7 @@
             <article>
               <h3><button type="button" aria-expanded="false" aria-controls="answer-1">Что входит в комплект?</button></h3>
               <div id="answer-1" class="faq__answer" aria-hidden="true">
-                <p>Две капсулы, которые работают только друг с другом.</p>
+                <p>Две одинаковые капсулы, которые работают только друг с другом. У каждой — гладкая полупрозрачная оболочка из матового силикона. Она слегка поддаётся при сжатии и возвращает форму, когда ты разжимаешь ладонь.</p>
               </div>
             </article>
             <article>

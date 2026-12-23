@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 460">
+  <defs>
+    <linearGradient id="warm" x2="1" y2=".16">
+      <stop stop-color="#fcc6dc"/><stop offset=".32" stop-color="#fba9cd"/>
+      <stop offset=".79" stop-color="#febca6"/><stop offset="1" stop-color="#ffd6be"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white" stop-opacity=".12"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+  </defs>
+  <rect width="674" height="460" fill="url(#warm)"/>
+  <rect width="674" height="460" fill="url(#fade)"/>
+  <path d="M259 183H373M308 183Q324 183 325 93H373M308 183Q324 183 325 273H373" fill="none" stroke="white" stroke-width="2.5"/>
+  <g fill="white">
+    <rect x="372" y="61" width="262" height="65" rx="33" opacity=".54"/>
+    <rect x="372" y="151" width="262" height="65" rx="33"/>
+    <rect x="372" y="241" width="262" height="65" rx="33" opacity=".54"/>
+  </g>
+  <circle cx="409" cy="93" r="7" fill="#fac99d"/>
+  <circle cx="409" cy="183" r="7" fill="#8ad2be"/>
+  <circle cx="409" cy="273" r="7" fill="#b99cf4"/>
+</svg>

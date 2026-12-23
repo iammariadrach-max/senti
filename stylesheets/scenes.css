@@ -176,14 +176,18 @@
 .states__marker { transform-origin: center; }
 .states__marker circle { filter: drop-shadow(0 0 6rem var(--marker-color, #8f9ec4)); }
 .states__light {
-  position: absolute;
-  width: 55.6%;
-  left: 22.2%;
-  top: 21%;
+  --power: var(--pulse, 0.48);
+  --energy: var(--strength, 0);
+  --wash: color-mix(in srgb, var(--bloom) calc(86% * var(--energy)), transparent);
+  filter: saturate(calc(1 + 0.72 * var(--energy))) brightness(calc(1 + 0.036 * var(--energy)))
+    drop-shadow(0 0 calc(35rem * var(--energy)) color-mix(in srgb, var(--bloom) calc(76% * var(--energy)), transparent));
+  opacity: 0.94;
+  width: 63%;
+  top: 49%;
+  left: 50%;
 }
 
-.states__light img { width: 100%; filter: saturate(var(--color, 1)) brightness(var(--brightness, 1)) sepia(var(--warm, 0)) hue-rotate(var(--hue, 0deg)); }
-.states__art::before, .states__art::after, .states__light::after {
+.states__art::before, .states__art::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -206,17 +210,30 @@
   background: radial-gradient(ellipse, #b0b3cc66, transparent 67%);
 }
 
-.states__light::after {
-  inset: 0;
-  background: radial-gradient(ellipse, var(--glow, transparent), transparent 58%);
-  mix-blend-mode: soft-light;
+/* Цвет активного ядра просвечивает через боковую стенку.
+   При затухании остаётся исходная жемчужная фактура. */
+.states__light::before {
+  background:
+    radial-gradient(ellipse 42% 39% at 43% 46%, var(--glow), transparent),
+    linear-gradient(135deg, var(--wash) 49%, transparent 92%),
+    var(--tint) no-repeat;
 }
 
+/* Пульсация затрагивает только свет под оболочкой. */
 .states.is-visible .states__light::after {
   animation: breathe var(--speed, 4s) ease-in-out infinite alternate;
 }
 
 @keyframes breathe {
-  from { opacity: 0.1; transform: scale(0.65); }
-  to { opacity: var(--pulse, 0.4); transform: scale(1.05); }
+  from { opacity: calc(var(--pulse) * 0.65); scale: 0.8; }
+  to { opacity: var(--pulse); scale: 1.05; }
+}
+
+.states.is-visible[data-phase="end"] .states__light::after {
+  animation: fade-light 1.7s ease-out both;
+}
+
+@keyframes fade-light {
+  from { opacity: 0.58; scale: 1.06; }
+  to { opacity: 0.19; scale: 0.62; }
 }

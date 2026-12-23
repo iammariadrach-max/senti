@@ -103,7 +103,7 @@ const edgeObserver = new IntersectionObserver((entries) => {
 
 const edgeElements = [
   'main h1', 'main h2', 'main h3', 'main p', '.hero__art',
-  '.capsules img', '.steps article > div', '.faq__answer', '.share img', '.share__control',
+  '.shell__art', '.pair', '.light .pearl', '.consent .pearl', '.steps article > div', '.faq__answer', '.share .pearl', '.share__control',
   '.story__labels button', '.story__ring', '.states__art', '.states__list button',
   '.feelings__controls', '.plans li', '.plans button', '.reviews blockquote',
   '.reviews img', '.reviews .stars', 'footer h2', 'footer .buy', '.footer__links'
