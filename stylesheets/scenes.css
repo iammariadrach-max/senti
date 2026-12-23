@@ -178,8 +178,9 @@
 .states__light {
   --power: var(--pulse, 0.48);
   --energy: var(--strength, 0);
-  --wash: color-mix(in srgb, var(--bloom) calc(86% * var(--energy)), transparent);
-  filter: saturate(calc(1 + 0.72 * var(--energy))) brightness(calc(1 + 0.036 * var(--energy)))
+  --wash-start: color-mix(in srgb, var(--shell-0) calc(94% * var(--energy)), transparent);
+  --wash-end: color-mix(in srgb, var(--shell-1) calc(94% * var(--energy)), transparent);
+  filter: brightness(calc(1 + 0.036 * var(--energy)))
     drop-shadow(0 0 calc(35rem * var(--energy)) color-mix(in srgb, var(--bloom) calc(76% * var(--energy)), transparent));
   opacity: 0.94;
   width: 63%;
@@ -214,8 +215,8 @@
    При затухании остаётся исходная жемчужная фактура. */
 .states__light::before {
   background:
-    radial-gradient(ellipse 42% 39% at 43% 46%, var(--glow), transparent),
-    linear-gradient(135deg, var(--wash) 49%, transparent 92%),
+    radial-gradient(ellipse calc(42% - 10% * var(--energy)) calc(39% - 11% * var(--energy)) at 43% 46%, var(--glow), transparent),
+    linear-gradient(45deg, var(--wash-start) 28%, var(--wash-end) 72%),
     var(--tint) no-repeat;
 }
 

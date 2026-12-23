@@ -300,9 +300,9 @@ function drawCards(progress) {
 // Цвета начала дуги, конца и маркера для пяти состояний.
 const palettes = [
   ['#cab6ed', '#8e9aca', '#a597dd'],
-  ['#ffcc6d', '#fb819f', '#f98b8e'],
-  ['#9861ff', '#44cdfb', '#668bff'],
-  ['#ff70ba', '#ffb642', '#ff905c'],
+  ['#fba9cd', '#febca6', '#febca6'],
+  ['#88baff', '#a384ec', '#a384ec'],
+  ['#ffc981', '#cab6ed', '#cab6ed'],
   ['#8ccad6', '#b795df', '#ac94df']
 ]
 
@@ -318,9 +318,9 @@ function mixColor(from, to, amount) {
 // В активных фазах усиливаем цвет оболочки и ореола.
 const lights = [
   { phase: 'rest', transmission: 0.68, core: 0.87, angle: -4, glow: '#cdf9f9', bloom: '#ebe0ae', pulse: 0.48, speed: 5, strength: 0 },
-  { phase: 'response', transmission: 0.78, core: 1.12, angle: 6, glow: '#f7f2c2', bloom: palettes[1][1], pulse: 1, speed: 1.5, strength: 0.91 },
-  { phase: 'waiting', transmission: 0.78, core: 1.14, angle: 0, glow: '#c2f7f9', bloom: palettes[2][2], pulse: 0.94, speed: 2.4, strength: 0.84 },
-  { phase: 'sending', transmission: 0.84, core: 1.2, angle: 9, glow: '#faf7b9', bloom: palettes[3][1], pulse: 1, speed: 0.72, strength: 1 },
+  { phase: 'response', transmission: 0.78, core: 1.12, angle: 6, glow: '#faddcd', bloom: '#fba9cd', pulse: 1, speed: 1.5, strength: 0.91 },
+  { phase: 'waiting', transmission: 0.78, core: 1.14, angle: 0, glow: '#c2f7f9', bloom: '#a3c2e2', pulse: 0.94, speed: 2.4, strength: 0.84 },
+  { phase: 'sending', transmission: 0.84, core: 1.2, angle: 9, glow: '#faf7b9', bloom: '#fac7be', pulse: 1, speed: 0.72, strength: 1 },
   { phase: 'end', transmission: 0.26, core: 0.76, angle: -3, glow: '#fae9fa', bloom: '#dacde2', pulse: 0.19, speed: 4.5, strength: 0 }
 ]
 
@@ -338,7 +338,11 @@ function drawStates(progress) {
   showText(descriptions, position)
 
   const colors = palettes[first].map((color, i) => mixColor(color, palettes[next][i], change))
-  stops.forEach((stop, i) => stop.setAttribute('stop-color', colors[i]))
+  // Оболочка и дуга меняют оба оттенка синхронно.
+  stops.forEach((stop, i) => {
+    stop.setAttribute('stop-color', colors[i])
+    states.style.setProperty('--shell-' + i, colors[i])
+  })
   dot.setAttribute('fill', colors[2])
   marker.style.setProperty('--marker-color', colors[2])
   const h = descriptions[first].offsetHeight
